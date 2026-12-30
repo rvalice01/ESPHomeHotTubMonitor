@@ -2,7 +2,6 @@
 #include "hottub_monitor_sensors.h"
 #include "esphome/core/log.h"
 #include "Arduino.h"
-#include "esphome/components/api/api_string.h"
 
 namespace esphome {
 namespace hottub_monitor {
