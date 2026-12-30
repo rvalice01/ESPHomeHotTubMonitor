@@ -310,10 +310,12 @@ void HotTubMonitor::On_Reset_Button() {
 }
 
 void HotTubMonitor::on_commanded_debug(StringRef state) {
-  // StringRef is not null-terminated; convert safely
-  std::string s(state.data(), state.size());
-  Hot_Tub_Debug_ = (bool) std::stoi(s);
+  std::string s = state.str();
+  if (!s.empty() && std::isdigit(static_cast<unsigned char>(s[0]))) {
+    Hot_Tub_Debug_ = (bool) std::stoi(s);
+  }
 }
+
 //deprecated void HotTubMonitor::on_commanded_debug(std::string state) {
 //  Hot_Tub_Debug_ = (bool) std::stoi(state);
 //}
