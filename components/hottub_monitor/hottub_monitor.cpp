@@ -310,7 +310,7 @@ void HotTubMonitor::On_Reset_Button() {
   ToggleErrorCounter_ = 0;
 }
 
-void HotTubMonitor::on_commanded_debug(esphome::api::StringRef state) {
+void HotTubMonitor::on_commanded_debug(StringRef state) {
   // StringRef is not null-terminated; convert safely
   std::string s(state.data(), state.size());
   Hot_Tub_Debug_ = (bool) std::stoi(s);

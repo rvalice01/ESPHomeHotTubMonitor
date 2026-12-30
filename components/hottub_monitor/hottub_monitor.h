@@ -2,6 +2,7 @@
 
 #include "esphome/core/component.h"
 #include "esphome/components/api/custom_api_device.h"
+#include "esphome/core/string_ref.h"
 
 #include "consts.h"
 
@@ -30,7 +31,7 @@ class HotTubMonitor : public Component, public api::CustomAPIDevice {
   // services / HA callback
   void On_Light_Button();
   void On_Reset_Button();
-  void on_commanded_debug(esphome::api::StringRef state);
+  void on_commanded_debug(StringRef state);
   //deprecated void on_commanded_debug(std::string state);
 
  protected:
