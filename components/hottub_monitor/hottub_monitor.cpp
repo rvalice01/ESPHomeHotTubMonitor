@@ -419,23 +419,31 @@ void HotTubMonitor::LightsCycle() {
 
   CycleTimeCounter++;
 
-  if (CycleTimeCounter >= TRANSITION_TIME_CYCLES) {
+  if (CycleTimeCounter >= TRANSITION_TIME_CYCLES)
+{
+    /* set to current target for clean starting point */
     LC_R = LC_Target_R;
     LC_G = LC_Target_G;
     LC_B = LC_Target_B;
 
+    /* reset counter */
     CycleTimeCounter = 0;
 
-    CycleArrayElement++;
-    if (CycleArrayElement >= LIGHT_CYCLE_ARRAY_SIZE) {
-      CycleArrayElement = 0;
+    /* pick a random full-saturation color (1 channel = 255, 1 channel = 0, 1 random) */
+    int channels[3] = { 255, (int)random(0, 256), 0 };
+
+    /* shuffle the 3 channels so any primary or secondary hue can be picked */
+    for (int i = 2; i > 0; i--) {
+        int j = random(0, i + 1);
+        int tmp = channels[i];
+        channels[i] = channels[j];
+        channels[j] = tmp;
     }
 
-    // your context shows you started randomizing targets
-    LC_Target_R = random(0, 255);
-    LC_Target_G = random(0, 255);
-    LC_Target_B = random(0, 255);
-  }
+    LC_Target_R = channels[0];
+    LC_Target_G = channels[1];
+    LC_Target_B = channels[2];
+}
 
   LightsSetRGBColor((int) LC_R, (int) LC_G, (int) LC_B);
 }
